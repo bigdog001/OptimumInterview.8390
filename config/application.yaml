@@ -1,0 +1,14 @@
+server:
+  port: 8080
+
+spring:
+    datasource:
+        url: jdbc:mysql://104.168.117.135:3306/MyOptimumInterView?useUnicode=true&useSSL=false&characterEncoding=UTF-8&createDatabaseIfNotExist=true&autoReconnect=true&serverTimezone=UTC
+        username: MyOptimumInterView
+        password: give_correct_password
+
+debug: false
+
+logging:
+  level:
+    com.x.web.api: debug
