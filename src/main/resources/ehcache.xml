@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ehcache name="myEhcache" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:noNamespaceSchemaLocation="http://ehcache.org/ehcache.xsd">
+   
+    <diskStore path="java.io.tmpdir/EhCacheCloudDNS" />
+    <defaultCache 
+        maxElementsInMemory="10000" 
+        maxElementsOnDisk="10000000"
+        eternal="false" 
+        overflowToDisk="true" 
+        timeToIdleSeconds="120"
+        timeToLiveSeconds="120" 
+        diskExpiryThreadIntervalSeconds="120"
+        memoryStoreEvictionPolicy="LRU">
+    </defaultCache>
+    <cache name="jdeveloper" maxElementsInMemory="10000" eternal="false"
+           timeToIdleSeconds="120" timeToLiveSeconds="600" overflowToDisk="true" />
+
+</ehcache>
+ 

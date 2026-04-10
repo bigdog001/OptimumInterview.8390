@@ -1,0 +1,8 @@
+org.springframework.context.ApplicationContextInitializer=\
+  com.x.web.api.config.MyAppContextInitializer
+
+org.springframework.context.ApplicationListener=\
+  com.x.web.api.config.SpringContainerListener
+
+org.springframework.boot.SpringApplicationRunListener=\
+  com.x.web.api.config.MyAppRunListener

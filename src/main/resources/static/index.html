@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <title>WebSocket Testing</title>
+</head>
+<body>
+<h2>WebSocket BidirectionalCommunication Test for optimum Interview</h2>
+<button onclick="connect()">Connect to WebSocket</button>
+<button onclick="disconnect()">Disconnect</button>
+<br><br>
+<input id="msg" placeholder="please enter the message" style="width:300px"/>
+<button onclick="send()">Send</button>
+
+<div id="output" style="margin-top:20px; border:1px solid #ccc; padding:10px; height:400px; overflow:auto;"></div>
+
+<script>
+    let ws = null;
+    function connect() {
+        ws = new WebSocket("ws://localhost:8088/doMessage");
+        ws.onopen = () => appendMsg("WebSocket：connect successfully！");
+        ws.onmessage = (e) => appendMsg(e.data);
+        ws.onclose = () => appendMsg("WebSocket：disconnected!");
+    }
+    function send() {
+        if (ws && ws.readyState === WebSocket.OPEN) {
+            const msg = document.getElementById("msg").value;
+            if (msg) ws.send(msg);
+            document.getElementById("msg").value = "";
+        }
+    }
+
+    function disconnect() {
+        if (ws) ws.close();
+    }
+
+    function appendMsg(msg) {
+        const div = document.getElementById("output");
+        div.innerHTML += "<p>" + msg + "</p>";
+        div.scrollTop = div.scrollHeight;
+    }
+</script>
+</body>
+</html>

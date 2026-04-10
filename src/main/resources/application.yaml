@@ -1,0 +1,33 @@
+server:
+  port: 8080
+  servlet:
+    context-path: /
+spring:
+    application:
+      name: app-X-MyOptimumInterview
+    datasource:
+        url: jdbc:mysql://104.168.117.135:3306/MyOptimumInterView?useUnicode=true&useSSL=false&characterEncoding=UTF-8&createDatabaseIfNotExist=true&autoReconnect=true&serverTimezone=UTC
+        username: MyOptimumInterView
+        password: PleaseGiveCorrectPassword
+        DriverClassName: com.mysql.cj.jdbc.Driver
+
+springdoc:
+  swagger-ui:
+    enabled: true
+    path: /v3/api-docs
+
+x-config:
+  bwsRsaPublicKeyURL: https://githubstatic.cloud-ip.net/resources/rsa.publickeys/BWS_PUBLIC_KEY
+  cloudUserRsaPublicKey: classpath:rsa/CLOUD_USER_PUBLIC_KEY
+  cloudUserRsaPublicKeyURL: https://githubstatic.cloud-ip.net/resources/rsa.publickeys/CLOUD_USER_PUBLIC_KEY
+  cloudUserAPIHost: https://userapi.cloud-ip.net/
+  core_pool_size: 8
+  max_pool_size: 32
+  queue_capacity: 1024
+  name_prefix: async-bws-
+
+debug: false
+
+logging:
+  level:
+    com.x.web.api: debug
